@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Query Agent - Chat Interface</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🗄️ Database Query Agent</h1>
+            <p>Ask questions about your database in natural language</p>
+            <p class="header-note">🔒 Read-Only Mode: Only data retrieval queries are allowed</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3>📊 Top Questions</h3>
+                    <div id="top-questions" class="top-questions-list">
+                        <div class="loading">Loading...</div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>📜 Session History</h3>
+                    <button id="clear-history-btn" class="btn-clear">Clear History</button>
+                    <div id="history-list" class="history-list">
+                        <div class="empty-state">No queries yet</div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>ℹ️ Security</h3>
+                    <div class="security-info">
+                        <p class="security-badge">🔒 Read-Only Mode</p>
+                        <p class="security-text">Only SELECT queries are allowed. Data modification is disabled.</p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Chat Area -->
+            <main class="chat-container">
+                <div class="chat-messages" id="chat-messages">
+                    <div class="welcome-message">
+                        <h2>👋 Welcome!</h2>
+                        <p>Ask questions about your database in natural language.</p>
+                        <div class="read-only-badge">🔒 Read-Only Mode: Only data retrieval queries are allowed</div>
+                        <p><strong>Example queries:</strong></p>
+                        <ul>
+                            <li>"Show me all users"</li>
+                            <li>"How many products are there?"</li>
+                            <li>"What are the names of products with price greater than 100?"</li>
+                        </ul>
+                        <p class="security-note">⚠️ This system performs read-only operations. Data modification (INSERT, UPDATE, DELETE) is not supported.</p>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <div class="input-wrapper">
+                        <input 
+                            type="text" 
+                            id="query-input" 
+                            placeholder="Ask a question about your database..." 
+                            autocomplete="off"
+                        />
+                        <button id="send-btn" class="btn-send">Send</button>
+                    </div>
+                    <div class="quick-questions">
+                        <span class="quick-label">Quick questions:</span>
+                        <div id="quick-questions" class="quick-questions-tags"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>
+
